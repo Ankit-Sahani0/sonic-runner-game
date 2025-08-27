@@ -64,29 +64,39 @@ export default function game() {
     sonic.setControls(); // Keyboard/gamepad controls
     sonic.setEvents();   // Animation events
 
+
+    // Enemy destroying Login
+    const destroyEnemy = () => {
+    k.play("destroy", { volume: 0.5 });
+    k.play("hyper-ring", { volume: 0.5 });
+    scoreMultiplier += 1;
+    score += 10 * scoreMultiplier;
+    scoreText.text = `SCORE: ${score}`;
+    if (scoreMultiplier === 1) sonic.ringCollectorUI.text = "+10";
+    if (scoreMultiplier > 1) sonic.ringCollectorUI.text = `x${scoreMultiplier}`;
+    k.wait(1, () => {
+        sonic.ringCollectorUI.text = "";
+    });
+};
+
     // Handle collision with enemies
     sonic.onCollide("enemy", (enemy) => {
-        if (!sonic.isGrounded()) {
-            // Destroy enemy if Sonic jumps on it
-            k.play("destroy", { volume: 0.5 });
-            k.play("hyper-ring", { volume: 0.5 });
-            k.destroy(enemy);
-            sonic.play("jump");
-            sonic.jump();
-            scoreMultiplier +=1;
-            score += 10*scoreMultiplier;
-            scoreText.text = `SCORE: ${score}`;
-            if(scoreMultiplier === 1)sonic.ringCollectorUI.text ="+10";
-            if(scoreMultiplier > 1)sonic.ringCollectorUI.text = `x${scoreMultiplier}`;
-            k.wait(1,()=>{
-            sonic.ringCollectorUI.text = "";
-        });
-            return;
-        }
-        // Hurt Sonic if hit from side
+        if (!sonic.isGrounded() && !sonic.isDashing) {
+        destroyEnemy();
+        sonic.play("jump");
+        sonic.jump();
+        k.destroy(enemy);
+        return;
+    }
+    if (sonic.isDashing) {
+        destroyEnemy();
+        k.destroy(enemy);
+        return;
+    }
+        // Hurt Sonic if hit from side (grounded and not dashing)
         k.play("hurt", { volume: 0.5 });
-        k.setData("current-score",score);
-        k.go("gameover",citySfx);
+        k.setData("current-score", score);
+        k.go("gameover", citySfx);
     });
 
     // Handle collision with rings

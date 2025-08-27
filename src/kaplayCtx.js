@@ -12,6 +12,10 @@ const k = kaplay({
             keyboard: ["space"],
             mouse: "left",
         },
+        dash:{
+            keyboard: ["shift"],
+            mouse: "right",
+        }
     },
     debug: true,
     debugKey: 'd',

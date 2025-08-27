@@ -48,6 +48,12 @@ export default function mainMenu() {
     k.pos(k.center().x, k.center().y - 200),
     ]);
 
+    k.add([
+    k.text("Controls: Space/Left Click - Jump | Shift/Right Click - Dash", { font: "mania", size: 24 }),
+    k.anchor("center"),
+    k.pos(k.center().x, k.center().y - 150),  // Position below the play text
+]);
+
     makeSonic(k.vec2(200,745));
 
     k.onUpdate(() => {

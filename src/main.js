@@ -11,6 +11,7 @@ k.loadSprite("sonic", "graphics/sonic.png", {
     anims: {
         run: { from: 0, to: 7, loop: true, speed:30 },
         jump: { from: 8, to: 14, loop: true, speed:100 },
+        dash: { from: 15, to: 15, loop: false, speed: 1 },
     }
 });
 
@@ -39,6 +40,7 @@ k.loadSound("hyper-ring", "sounds/HyperRing.wav");
 k.loadSound("jump", "sounds/Jump.wav");
 k.loadSound("ring", "sounds/Ring.wav");
 k.loadSound("city", "sounds/city.mp3");
+k.loadSound("dash", "sounds/dash.mp3");
 
 k.scene("main-menu",mainMenu);
 
